@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Cash My Phones — sell your phone for cash. Instant quote, free FedEx shipping label, paid the same day it arrives at our Las Vegas warehouse." />
+<meta name="description" content="Cash My Phone — sell your phone for cash. Instant quote, free FedEx shipping label, paid the same day it arrives at our Las Vegas warehouse." />
 <link rel="icon" href="data:," />
-<title>Cash My Phones — Sell Your Phone for Cash</title>
+<title>Cash My Phone — Sell Your Phone for Cash</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -194,8 +194,8 @@
 
 <header class="site">
   <div class="wrap header-in">
-    <button type="button" class="wordmark" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Cash My Phones — back to top">
-      <span class="wm">CASH<em>MY</em>PHONES</span>
+    <button type="button" class="wordmark" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Cash My Phone — back to top">
+      <span class="wm">CASH<em>MY</em>PHONE</span>
       <span class="sub">We buy your phone</span>
     </button>
     <nav class="main" aria-label="Main">
@@ -383,7 +383,7 @@
           <b>One last step — send us your order.</b> Tap the button below and your email app opens with everything filled in, addressed to <b>support@cashmyphones.com</b>. Hit send in your email app and we watch for your package. No email app? Copy the order details instead and email or text them to us.
         </div>
         <div class="btn-row no-print">
-          <button type="button" class="btn btn-accent" id="email-order-btn">Email my order to Cash My Phones</button>
+          <button type="button" class="btn btn-accent" id="email-order-btn">Email my order to Cash My Phone</button>
           <button type="button" class="btn btn-outline" id="copy-order-btn">Copy order details</button>
         </div>
         <p class="hint no-print" id="copy-status" role="status"></p>
@@ -494,7 +494,7 @@
       </details>
       <details class="faq">
         <summary>Who do I talk to if I need a person?</summary>
-        <div class="body"><p>Us — a real person at Cash My Phones answers. Call or text <a class="price-num" href="tel:+17252986383">(725) 298-6383</a>, or email <a href="mailto:support@cashmyphones.com">support@cashmyphones.com</a>. Order updates and inspection results are emailed to the address you give at checkout.</p></div>
+        <div class="body"><p>Us — a real person at Cash My Phone answers. Call or text <a class="price-num" href="tel:+17252986383">(725) 298-6383</a>, or email <a href="mailto:support@cashmyphones.com">support@cashmyphones.com</a>. Order updates and inspection results are emailed to the address you give at checkout.</p></div>
       </details>
       <details class="faq">
         <summary>Which phones do you buy?</summary>
@@ -507,7 +507,7 @@
   <section class="block" id="policies" style="padding-top:0;scroll-margin-top:5rem">
     <div class="wrap">
       <h2 class="sec">The fine print, in plain English</h2>
-      <p class="sec-sub">How quotes, shipping, returns, payments, and your information work at Cash My Phones.</p>
+      <p class="sec-sub">How quotes, shipping, returns, payments, and your information work at Cash My Phone.</p>
       <div class="policy-grid">
         <article class="policy">
           <h3>Quotes &amp; inspection</h3>
@@ -554,7 +554,7 @@
       <div>
         <h3>Call or text</h3>
         <p class="big price-num"><a href="tel:+17252986383">(725) 298-6383</a></p>
-        <p>A real person at Cash My Phones answers calls and texts about quotes, orders, and payments.</p>
+        <p>A real person at Cash My Phone answers calls and texts about quotes, orders, and payments.</p>
       </div>
       <div>
         <h3>Business email</h3>
@@ -573,7 +573,7 @@
 <footer class="site">
   <div class="wrap foot-grid">
     <div>
-      <p style="margin:0;font-size:1.1rem;font-weight:800;letter-spacing:-.02em">CASH<span style="color:var(--accent-bright)">MY</span>PHONES</p>
+      <p style="margin:0;font-size:1.1rem;font-weight:800;letter-spacing:-.02em">CASH<span style="color:var(--accent-bright)">MY</span>PHONE</p>
       <p style="margin:.5rem 0 0;font-size:.9rem;opacity:.85;line-height:1.55">The fast way to turn your old phone into money. Free shipping, honest inspection, paid the day it arrives.</p>
       <p style="margin:.7rem 0 0;font-size:.9rem">Questions? <a class="price-num" href="tel:+17252986383">Call (725) 298-6383</a>, <a href="sms:+17252986383">text us</a>, or email <a href="mailto:support@cashmyphones.com">support@cashmyphones.com</a>.</p>
     </div>
@@ -1132,7 +1132,7 @@ function openMail(subject, body){
 }
 function orderDetailsText(o){
   return [
-    "Cash My Phones — new order " + o.code,
+    "Cash My Phone — new order " + o.code,
     "",
     "Device: " + o.deviceLine,
     "IMEI: " + o.imei,
@@ -1326,7 +1326,7 @@ $("accept-form").addEventListener("submit", function(e){
 
 $("email-order-btn").addEventListener("click", function(){
   if (!currentOrder) return;
-  openMail("Cash My Phones order " + currentOrder.code + " — " + currentOrder.modelName, orderDetailsText(currentOrder));
+  openMail("Cash My Phone order " + currentOrder.code + " — " + currentOrder.modelName, orderDetailsText(currentOrder));
 });
 $("copy-order-btn").addEventListener("click", function(){
   if (!currentOrder) return;
@@ -1370,7 +1370,7 @@ $("track-form").addEventListener("submit", function(e){
   if (!code || code.indexOf("CMP-") !== 0){ errEl.textContent = "Enter your order code — it starts with CMP- and is on your confirmation screen."; errEl.classList.remove("hidden"); return; }
   if (!email || email.indexOf("@") === -1){ errEl.textContent = "Add the email you used for the order."; errEl.classList.remove("hidden"); return; }
   errEl.classList.add("hidden");
-  openMail("Status check — order " + code, "Hi Cash My Phones,\n\nPlease check the status of my order " + code + ".\nThe email on my order is " + email + ".\n\nThanks!");
+  openMail("Status check — order " + code, "Hi Cash My Phone,\n\nPlease check the status of my order " + code + ".\nThe email on my order is " + email + ".\n\nThanks!");
 });
 
 /* ---------- init ---------- */
