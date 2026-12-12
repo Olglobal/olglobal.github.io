@@ -402,11 +402,12 @@ $("send-order").addEventListener("click", function(){
   });
   lines.push("");
   lines.push("Gjithsej: " + cartCount() + " copë");
+  var subject = (test ? "PROVË (TEST) — " : "") + "Porosi e re — " + name + (code ? " (" + code + ")" : "");
   var ok = $("reserve-ok");
-  ok.innerHTML = "✓ <b>Porosia po dërgohet…</b> Po hapet WhatsApp me porosinë tuaj gati — thjesht dërgojeni. Porosia përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
+  ok.innerHTML = "✓ <b>Porosia po dërgohet…</b> Po hapet aplikacioni juaj i emailit me porosinë gati — thjesht shtypni Dërgo. Porosia përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
   ok.classList.remove("hidden");
   ok.scrollIntoView({ behavior: "smooth", block: "center" });
-  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  window.location.href = "mailto:astro-olglobal@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
 });
 renderCart();
 </script>
