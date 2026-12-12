@@ -95,6 +95,25 @@
   .grade-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;border:1px solid var(--line);color:var(--muted)}
   .reserve-btn{border:0;border-radius:999px;padding:.7rem 1.25rem;font-weight:800;background:var(--green);color:#fff;font-size:.98rem;min-height:48px;white-space:nowrap}
   @media (prefers-color-scheme: dark){ .reserve-btn{color:#08130c} }
+  .qty-ctl{display:inline-flex;align-items:center;gap:.15rem;border:1.5px solid var(--line);border-radius:999px;padding:.15rem}
+  .step-btn{border:0;background:var(--surface2);color:var(--ink);width:40px;height:40px;border-radius:999px;font-size:1.25rem;font-weight:800;line-height:1}
+  .qty-num{min-width:2.2rem;text-align:center;font-weight:800;font-size:1.02rem}
+  .add-btn{border:0;border-radius:999px;padding:.7rem 1.15rem;font-weight:800;background:var(--green);color:#fff;font-size:.95rem;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .add-btn{color:#08130c} }
+  .in-cart{font-size:.85rem;font-weight:700;color:var(--green)}
+  .cart-line{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border:1px solid var(--line);background:var(--card);border-radius:var(--radius-sm);padding:.7rem .85rem;margin-top:.6rem}
+  .cart-line .cl-name{font-weight:700;font-size:.95rem;line-height:1.35}
+  .cart-line .cl-sub{color:var(--muted);font-size:.85rem}
+  .rm-btn{border:0;background:transparent;color:var(--err);font-size:1.15rem;font-weight:800;padding:.4rem .55rem}
+  .cart-total{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-top:1rem}
+  .send-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--green);color:#fff;font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
+  @media (prefers-color-scheme: dark){ .send-btn{color:#08130c} }
+  .cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1.5px solid var(--line);padding:.7rem 0;box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+  body{padding-bottom:86px}
+  .cart-bar-in{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+  .cart-bar .cb-txt{font-weight:800}
+  .cart-bar .cb-btn{border:0;border-radius:999px;padding:.7rem 1.3rem;font-weight:800;background:var(--green);color:#fff;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .cart-bar .cb-btn{color:#08130c} }
   .price-note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.93rem;color:var(--muted);margin-top:1rem}
   .price-note b{color:var(--ink)}
   footer.site{border-top:1px solid var(--line);margin-top:2.4rem;padding:1.4rem 0 2rem;color:var(--muted);font-size:.92rem}
@@ -117,7 +136,7 @@
   <div class="wrap">
     <section class="hero">
       <h1>Rezervoni pajisjen tuaj. <span class="blue">E merrni brenda 1–3 ditësh.</span></h1>
-      <p class="intro">Ky është stoku live i OL Global për Shqipërinë. Shkruani emrin dhe numrin tuaj një herë, prekni <b>Rezervo</b> te pajisja që dëshironi — pjesa tjetër është puna jonë.</p>
+      <p class="intro">Ky është stoku live i OL Global për Shqipërinë. Shkruani të dhënat tuaja një herë, shtoni në porosi sa pajisje të dëshironi — 10, 20, 50 copë — kontrollojeni porosinë dhe dërgojeni. Pjesa tjetër është puna jonë.</p>
       <ul class="pills">
         <li>📱 Stok live, i përditësuar</li>
         <li>🟢 Rezervim me një prekje</li>
@@ -131,8 +150,8 @@
       <div class="steps">
         <div class="card step-card">
           <span class="n">Hapi 1</span>
-          <h3>Rezervoni</h3>
-          <p>Shkruani emrin dhe numrin e telefonit, pastaj prekni Rezervo te pajisja që dëshironi.</p>
+          <h3>Krijoni porosinë</h3>
+          <p>Shkruani emrin, numrin dhe kodin tuaj, pastaj shtoni në porosi sa pajisje të dëshironi dhe dërgojeni.</p>
         </div>
         <div class="card step-card">
           <span class="n">Hapi 2</span>
@@ -175,12 +194,28 @@
     </section>
 
     <section class="block" aria-label="Stoku">
-      <h2 class="sec"><span class="step-dot">2</span> Zgjidhni pajisjen dhe prekni Rezervo</h2>
+      <h2 class="sec"><span class="step-dot">2</span> Zgjidhni pajisjet dhe shtojini në porosi</h2>
       <div class="price-note">💶 <b>Çmimet konfirmohen nga ekipi ynë</b> kur përgatisim porosinë tuaj — fatura me çmimin përfundimtar dërgohet në grupin tuaj.</div>
       <div id="stock"></div>
     </section>
+
+    <section class="block" aria-label="Porosia juaj" id="cart-section">
+      <h2 class="sec"><span class="step-dot">3</span> Porosia juaj</h2>
+      <p class="sec-sub">Shikoni çfarë keni zgjedhur — shtoni, hiqni ose ndryshoni sasitë, pastaj dërgojeni porosinë me një prekje.</p>
+      <div id="cart-lines"></div>
+      <p class="hint" id="cart-empty" style="margin-top:.8rem">Porosia është bosh. Shtoni pajisje nga lista më lart.</p>
+      <div class="cart-total"><span>Gjithsej</span><span id="cart-total">0 copë</span></div>
+      <button type="button" class="send-btn" id="send-order">📩 Dërgo porosinë</button>
+    </section>
   </div>
 </main>
+
+<div class="cart-bar hidden" id="cart-bar">
+  <div class="wrap cart-bar-in">
+    <span class="cb-txt" id="cart-bar-txt">Porosia: 0 copë</span>
+    <button type="button" class="cb-btn" id="cart-bar-btn">Shiko porosinë ↓</button>
+  </div>
+</div>
 
 <footer class="site">
   <div class="wrap">
@@ -252,6 +287,11 @@ function describe(it){
   return parts.join(" · ");
 }
 
+/* Porosia (shporta): klienti shton sa pajisje të dojë, e kontrollon, pastaj e dërgon me një mesazh. */
+var ALL_ITEMS = [];
+SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it._id = ALL_ITEMS.length; ALL_ITEMS.push(it); }); });
+var cart = {}; /* _id -> qty */
+
 var stockEl = $("stock");
 SECTIONS.forEach(function(sec){
   if (!sec.items.length) return;
@@ -277,35 +317,98 @@ SECTIONS.forEach(function(sec){
       '<div class="row2">' +
         '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
         '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (it.qty <= 1 ? 'Vetëm ' + it.qty + ' copë' : it.qty + ' copë në stok') + '</span></span>' +
-        '<button type="button" class="reserve-btn">🟢 Rezervo</button>' +
-      '</div>';
-    card.querySelector(".reserve-btn").addEventListener("click", function(){ reserve(it); });
+      '</div>' +
+      '<div class="row2">' +
+        '<span class="qty-ctl"><button type="button" class="step-btn q-minus" aria-label="Ul sasinë">−</button><span class="qty-num">1</span><button type="button" class="step-btn q-plus" aria-label="Ngri sasinë">+</button></span>' +
+        '<button type="button" class="add-btn">Shto në porosi</button>' +
+      '</div>' +
+      '<p class="in-cart hidden"></p>';
+    var numEl = card.querySelector(".qty-num");
+    var pick = 1;
+    card.querySelector(".q-minus").addEventListener("click", function(){ pick = Math.max(1, pick - 1); numEl.textContent = pick; });
+    card.querySelector(".q-plus").addEventListener("click", function(){ pick = Math.min(it.qty, pick + 1); numEl.textContent = pick; });
+    card.querySelector(".add-btn").addEventListener("click", function(){
+      var cur = cart[it._id] || 0;
+      cart[it._id] = Math.min(it.qty, cur + pick);
+      renderCart();
+      var note = card.querySelector(".in-cart");
+      note.textContent = "✓ Në porosi: " + cart[it._id] + " copë";
+      note.classList.remove("hidden");
+    });
     grid.appendChild(card);
   });
   wrap.appendChild(grid);
   stockEl.appendChild(wrap);
 });
 
-function reserve(it){
+function cartCount(){
+  return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
+}
+function renderCart(){
+  var box = $("cart-lines");
+  box.innerHTML = "";
+  var ids = Object.keys(cart);
+  $("cart-empty").classList.toggle("hidden", ids.length > 0);
+  ids.forEach(function(k){
+    var it = ALL_ITEMS[Number(k)];
+    var line = document.createElement("div");
+    line.className = "cart-line";
+    line.innerHTML =
+      '<div><div class="cl-name">' + esc(describe(it)) + '</div><div class="cl-sub">në stok: ' + it.qty + ' copë</div></div>' +
+      '<span style="display:flex;align-items:center;gap:.3rem">' +
+        '<span class="qty-ctl"><button type="button" class="step-btn c-minus" aria-label="Ul sasinë">−</button><span class="qty-num">' + cart[k] + '</span><button type="button" class="step-btn c-plus" aria-label="Ngri sasinë">+</button></span>' +
+        '<button type="button" class="rm-btn" aria-label="Hiq nga porosia">✕</button>' +
+      '</span>';
+    line.querySelector(".c-minus").addEventListener("click", function(){ cart[k] = Math.max(1, cart[k] - 1); renderCart(); });
+    line.querySelector(".c-plus").addEventListener("click", function(){ cart[k] = Math.min(it.qty, cart[k] + 1); renderCart(); });
+    line.querySelector(".rm-btn").addEventListener("click", function(){ delete cart[k]; renderCart(); });
+    box.appendChild(line);
+  });
+  var n = cartCount();
+  $("cart-total").textContent = n + " copë";
+  $("cart-bar-txt").textContent = "Porosia: " + n + " copë";
+  $("cart-bar").classList.toggle("hidden", n === 0);
+}
+$("cart-bar-btn").addEventListener("click", function(){
+  $("cart-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("send-order").addEventListener("click", function(){
   var name = $("cust-name").value.trim();
   var phone = $("cust-phone").value.trim();
   var err = $("form-error");
   if (!name || !phone){
-    err.textContent = "Ju lutem, shkruani fillimisht emrin dhe numrin tuaj të telefonit në Hapin 1 — pastaj prekni përsëri Rezervo.";
+    err.textContent = "Ju lutem, shkruani fillimisht emrin dhe numrin tuaj të telefonit në Hapin 1 — pastaj dërgojeni porosinë.";
     err.classList.remove("hidden");
     err.scrollIntoView({ behavior: "smooth", block: "center" });
     (!name ? $("cust-name") : $("cust-phone")).focus();
     return;
   }
+  if (cartCount() === 0){
+    err.textContent = "Porosia është bosh — shtoni të paktën një pajisje nga lista.";
+    err.classList.remove("hidden");
+    $("cart-section").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   err.classList.add("hidden");
   var code = $("cust-code").value.trim().toUpperCase();
   var test = $("test-mode").checked;
-  var msg = (test ? "PROVË (TEST) — " : "") + "Përshëndetje OL Global! Unë " + name + " (tel: " + phone + (code ? ", kodi: " + code : ", klient i ri — pa kod") + ") dua të rezervoj: " + describe(it) + ".";
+  var lines = [ (test ? "PROVË (TEST) — " : "") + "POROSI E RE — OL Global Shqipëri",
+    "Klienti: " + name,
+    "Tel: " + phone,
+    "Kodi: " + (code || "klient i ri — pa kod"),
+    "" ];
+  Object.keys(cart).forEach(function(k){
+    lines.push("- " + describe(ALL_ITEMS[Number(k)]) + " × " + cart[k]);
+  });
+  lines.push("");
+  lines.push("Gjithsej: " + cartCount() + " copë");
   var ok = $("reserve-ok");
-  ok.innerHTML = "✓ <b>Rezervimi po dërgohet…</b> Po hapet WhatsApp me mesazhin tuaj gati — thjesht dërgojeni. Porosia juaj përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
+  ok.innerHTML = "✓ <b>Porosia po dërgohet…</b> Po hapet WhatsApp me porosinë tuaj gati — thjesht dërgojeni. Porosia përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
   ok.classList.remove("hidden");
-  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
-}
+  ok.scrollIntoView({ behavior: "smooth", block: "center" });
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+renderCart();
 </script>
 </body>
 </html>
