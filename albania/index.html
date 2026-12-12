@@ -107,6 +107,7 @@
   .rm-btn{border:0;background:transparent;color:var(--err);font-size:1.15rem;font-weight:800;padding:.4rem .55rem}
   .cart-total{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-top:1rem}
   .send-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--green);color:#fff;font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
+  .ghost-btn{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.7rem 1.2rem;font-weight:700;font-size:.98rem;min-height:48px;width:100%;margin-top:.6rem}
   @media (prefers-color-scheme: dark){ .send-btn{color:#08130c} }
   .cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1.5px solid var(--line);padding:.7rem 0;box-shadow:0 -4px 18px rgba(0,0,0,.08)}
   body{padding-bottom:86px}
@@ -201,11 +202,27 @@
 
     <section class="block" aria-label="Porosia juaj" id="cart-section">
       <h2 class="sec"><span class="step-dot">3</span> Porosia juaj</h2>
-      <p class="sec-sub">Shikoni çfarë keni zgjedhur — shtoni, hiqni ose ndryshoni sasitë, pastaj dërgojeni porosinë me një prekje.</p>
+      <p class="sec-sub">Shikoni çfarë keni zgjedhur — shtoni, hiqni ose ndryshoni sasitë, pastaj konfirmojeni porosinë.</p>
       <div id="cart-lines"></div>
       <p class="hint" id="cart-empty" style="margin-top:.8rem">Porosia është bosh. Shtoni pajisje nga lista më lart.</p>
       <div class="cart-total"><span>Gjithsej</span><span id="cart-total">0 copë</span></div>
-      <button type="button" class="send-btn" id="send-order">📩 Dërgo porosinë</button>
+      <button type="button" class="send-btn" id="send-order">✅ Konfirmo porosinë</button>
+      <div id="review-panel" class="hidden" style="margin-top:1.1rem">
+        <h3 style="margin:.2rem 0 .4rem">Kontrolloni porosinë para konfirmimit</h3>
+        <p class="hint" id="review-ref" style="font-weight:700"></p>
+        <div id="review-lines"></div>
+        <div class="cart-total"><span>Gjithsej</span><span id="review-total"></span></div>
+        <button type="button" class="send-btn" id="confirm-send">Po, konfirmoj — dërgo porosinë</button>
+        <button type="button" class="ghost-btn" id="back-edit">← Ndrysho porosinë</button>
+      </div>
+      <div id="success-panel" class="ok-note hidden" style="margin-top:1.1rem">
+        <p style="margin:.1rem 0 .5rem">🎉 <b>Porosia u konfirmua!</b> <span id="success-ref"></span></p>
+        <p style="margin:.3rem 0"><b>Çfarë ndodh tani?</b></p>
+        <p style="margin:.25rem 0">1️⃣ Ekipi ynë e përgatit porosinë tuaj.</p>
+        <p style="margin:.25rem 0">2️⃣ <b>Fatura me shumën për pagesë</b> dërgohet në grupin tuaj.</p>
+        <p style="margin:.25rem 0">3️⃣ Kur porosia niset, ju dërgojmë <b>numrin e ndjekjes (tracking)</b>.</p>
+        <p style="margin:.35rem 0 0">🚚 Dorëzimi: brenda 1–3 ditësh.</p>
+      </div>
     </section>
   </div>
 </main>
@@ -372,12 +389,13 @@ function renderCart(){
 $("cart-bar-btn").addEventListener("click", function(){
   $("cart-section").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+var pendingRef = null;
 $("send-order").addEventListener("click", function(){
   var name = $("cust-name").value.trim();
   var phone = $("cust-phone").value.trim();
   var err = $("form-error");
   if (!name || !phone){
-    err.textContent = "Ju lutem, shkruani fillimisht emrin dhe numrin tuaj të telefonit në Hapin 1 — pastaj dërgojeni porosinë.";
+    err.textContent = "Ju lutem, shkruani fillimisht emrin dhe numrin tuaj të telefonit në Hapin 1 — pastaj konfirmojeni porosinë.";
     err.classList.remove("hidden");
     err.scrollIntoView({ behavior: "smooth", block: "center" });
     (!name ? $("cust-name") : $("cust-phone")).focus();
@@ -390,9 +408,33 @@ $("send-order").addEventListener("click", function(){
     return;
   }
   err.classList.add("hidden");
+  if (!pendingRef) pendingRef = "AL-2026-" + (1000 + Math.floor(Math.random() * 9000));
+  $("review-ref").textContent = "Nr. i porosisë: " + pendingRef + " · " + name + " · " + phone;
+  var box = $("review-lines");
+  box.innerHTML = "";
+  Object.keys(cart).forEach(function(k){
+    var it = ALL_ITEMS[Number(k)];
+    var line = document.createElement("div");
+    line.className = "cart-line";
+    line.innerHTML = '<div><div class="cl-name">' + esc(describe(it)) + '</div></div><b>× ' + cart[k] + '</b>';
+    box.appendChild(line);
+  });
+  $("review-total").textContent = cartCount() + " copë";
+  $("success-panel").classList.add("hidden");
+  $("review-panel").classList.remove("hidden");
+  $("review-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("back-edit").addEventListener("click", function(){
+  $("review-panel").classList.add("hidden");
+  $("cart-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("confirm-send").addEventListener("click", function(){
+  var name = $("cust-name").value.trim();
+  var phone = $("cust-phone").value.trim();
   var code = $("cust-code").value.trim().toUpperCase();
   var test = $("test-mode").checked;
   var lines = [ (test ? "PROVË (TEST) — " : "") + "POROSI E RE — OL Global Shqipëri",
+    "Nr. i porosisë: " + pendingRef,
     "Klienti: " + name,
     "Tel: " + phone,
     "Kodi: " + (code || "klient i ri — pa kod"),
@@ -402,11 +444,15 @@ $("send-order").addEventListener("click", function(){
   });
   lines.push("");
   lines.push("Gjithsej: " + cartCount() + " copë");
-  var subject = (test ? "PROVË (TEST) — " : "") + "Porosi e re — " + name + (code ? " (" + code + ")" : "");
-  var ok = $("reserve-ok");
-  ok.innerHTML = "✓ <b>Porosia po dërgohet…</b> Po hapet aplikacioni juaj i emailit me porosinë gati — thjesht shtypni Dërgo. Porosia përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
-  ok.classList.remove("hidden");
-  ok.scrollIntoView({ behavior: "smooth", block: "center" });
+  var subject = (test ? "PROVË (TEST) — " : "") + "Porosi " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
+  $("review-panel").classList.add("hidden");
+  $("success-ref").textContent = "Nr. i porosisë: " + pendingRef + ".";
+  $("success-panel").classList.remove("hidden");
+  $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+  cart = {};
+  pendingRef = null;
+  renderCart();
+  document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); });
   window.location.href = "mailto:astro-olglobal@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
 });
 renderCart();
