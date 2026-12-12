@@ -260,7 +260,11 @@
               <option>Discuss with Oldi</option>
             </select>
           </label>
+          <label class="mini" for="supplier-code">Your OL Global supplier code — if you have one
+            <input class="inp" id="supplier-code" autocomplete="off" placeholder="e.g. OL-1042" />
+          </label>
         </div>
+        <p class="hint" style="margin-top:.7rem">New supplier? Leave the code blank — your code comes in your first confirmation text. After that, put it on every submission so your pricing, labels and payments always stay tied to you.</p>
       </section>
 
       <section class="block" aria-label="What you have">
@@ -313,6 +317,9 @@
       <div class="submit-bar">
         <div class="wrap" style="padding-left:0;padding-right:0">
           <button type="submit" class="btn btn-accent btn-block">Submit to OL Global →</button>
+          <label class="mini" style="display:flex;align-items:center;gap:.5rem;margin-top:.6rem;font-weight:600">
+            <input type="checkbox" id="test-mode" style="width:20px;height:20px" /> Just testing? Tick here — we'll treat it as a practice run.
+          </label>
           <p class="sb-note">Goes straight to OL Global for pricing — no need to message separately.</p>
         </div>
       </div>
@@ -515,7 +522,9 @@ function collect(){
     rows: builderRows(),
     files: chosenFiles.map(function(f){ return { name: f.name, size: fmtSize(f) }; }),
     boxes: $("boxes").value.trim(),
-    notes: $("notes").value.trim()
+    notes: $("notes").value.trim(),
+    code: $("supplier-code").value.trim().toUpperCase(),
+    test: $("test-mode").checked
   };
 }
 function totalUnits(s){
@@ -523,8 +532,9 @@ function totalUnits(s){
 }
 function summaryText(s){
   var out = [
-    "OL Global — supplier submission " + s.ref,
+    (s.test ? "TEST SUBMISSION — practice run, not a real order" : "OL Global — supplier submission") + " " + s.ref,
     "",
+    "Supplier code: " + (s.code || "NEW — please assign"),
     "Business: " + s.biz,
     "Contact: " + s.name,
     "Phone / WhatsApp: " + s.phone,
@@ -590,6 +600,8 @@ $("submit-form").addEventListener("submit", function(ev){
     body.appendChild(tr2);
   }
   var meta = [s.biz, s.name, s.phone];
+  if (s.code) meta.push("Code " + s.code);
+  if (s.test) meta.push("TEST");
   if (s.email) meta.push(s.email);
   if (s.rows.length) meta.push(totalUnits(s) + " units");
   if (s.boxes) meta.push(s.boxes + (s.boxes === "1" ? " box" : " boxes"));
@@ -613,7 +625,7 @@ $("submit-form").addEventListener("submit", function(ev){
 
 $("email-btn").addEventListener("click", function(){
   if (!current) return;
-  openMail("Supplier submission " + current.ref + " — " + current.biz, summaryText(current));
+  openMail((current.test ? "TEST — " : "") + "Supplier submission " + current.ref + (current.code ? " [" + current.code + "]" : "") + " — " + current.biz, summaryText(current));
 });
 $("copy-btn").addEventListener("click", function(){
   if (!current) return;
