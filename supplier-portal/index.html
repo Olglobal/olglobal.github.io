@@ -61,7 +61,7 @@
   .pills{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0}
   .pills li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.5rem .85rem;font-size:.9rem;font-weight:600}
   /* Sheet preview */
-  .sheet-preview{border:1.5px dashed var(--accent);background:color-mix(in srgb, var(--accent) 5%, transparent);border-radius:var(--radius);padding:1.1rem;margin:1.6rem 0 0}
+  .sheet-preview{display:none;border:1.5px dashed var(--accent);background:color-mix(in srgb, var(--accent) 5%, transparent);border-radius:var(--radius);padding:1.1rem;margin:1.6rem 0 0}
   .sheet-preview .sp-label{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}
   .sheet-mock{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--card)}
   .sheet-mock .sm-head{background:var(--sheet-head);color:#e8eef7;padding:.6rem .9rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -227,10 +227,7 @@
         </div>
       </div>
       <div class="banner banner-green">
-        <p>🔒 <b>Your price is honored once your label is sent:</b> we price what you confirmed in the portal at that day's sheet pricing and send your label — from that moment the price is honored, even if sheet prices change the next day or while your package is in transit. Final settlement is at inspection: when your goods arrive we inspect them, and the price is adjusted only for condition issues found then (deductions) — never because market prices moved.</p>
-      </div>
-      <div class="banner banner-amber">
-        <p>📱 <b>Built for phones:</b> suppliers open the link from the sheet, WhatsApp, or text — paste their list with one tap, attach a photo or PDF if they have one, and submit. Nothing to install.</p>
+        <p>🔒 <b>Your price is honored once your label is sent</b> — even if sheet prices change while your package is on its way. At inspection, the price changes only for condition issues — never for market moves.</p>
       </div>
     </section>
 
@@ -365,7 +362,7 @@
           </div>
         </div>
         <div class="barcode" aria-hidden="true"></div>
-        <p class="label-note">Your real label arrives with your priced confirmation. You can print it, or show the QR code at FedEx and they'll print it there. Real trackable labels activate once FedEx validation is complete — until then OL Global issues a printable label page, same as Cash My Phone.</p>
+        <p class="label-note">Your real label arrives with your priced confirmation. Print it, or show the QR code at FedEx and they'll print it there.</p>
       </div>
 
       <div class="next-card">
@@ -374,11 +371,11 @@
           <li><b>We review &amp; price it right away — every day</b>
             <p>Every line is priced against the current sheet as soon as your submission arrives — pasted, line-built, or attached, with or without your prices.</p></li>
           <li><b>You get a priced confirmation + label</b>
-            <p>The full priced breakdown goes to your phone/email with your FedEx label. Your purchase order is also created under your name with these same confirmed prices plugged in — for every order, never left blank.</p></li>
+            <p>The priced breakdown and your FedEx label go to your phone/email. Your purchase order is created under your name with these same prices.</p></li>
           <li><b>Your price is honored once the label is sent</b>
             <p>Confirmed at the sheet prices of the day you ship — honored even if prices change the next day or while your package is in transit.</p></li>
           <li><b>Inspection &amp; final settlement</b>
-            <p>When your goods arrive we inspect them. The confirmed price stands, adjusted only for condition issues found then (deductions) — never for market moves. Payment typically 5 days post-inspection by your chosen method.</p></li>
+            <p>We inspect on arrival. The confirmed price stands, adjusted only for condition issues. Paid typically 5 days post-inspection.</p></li>
         </ol>
       </div>
     </section>
