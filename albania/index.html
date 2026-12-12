@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="OL Global — Portali i Klientit për Shqipërinë. Shikoni stokun live, rezervoni me një prekje dhe merrni porosinë tuaj brenda 1–3 ditësh." />
+<link rel="icon" href="data:," />
+<title>OL Global — Shqipëri | Rezervo Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#ffffff; --surface:#f5f7fa; --surface2:#eef2f7; --card:#ffffff;
+    --ink:#0b1526; --muted:#5b6b82; --line:#dde4ee;
+    --navy:#0f2040; --navy2:#132a52;
+    --accent:#0a5cff; --accent-ink:#ffffff;
+    --green:#0e7a4a; --green-bg:#e6f4ec;
+    --amber:#8a5a00; --amber-bg:#fff4d6;
+    --err-bg:#fdecec; --err:#7a1414;
+    --radius:18px; --radius-sm:12px;
+    --font-head:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a111e; --surface:#111c2f; --surface2:#16233a; --card:#101a2c;
+      --ink:#eef2f8; --muted:#9aabc2; --line:#23344f;
+      --navy:#0f2040; --navy2:#132a52;
+      --accent:#4d8dff; --accent-ink:#081226;
+      --green:#4ade9e; --green-bg:#0f2e21;
+      --amber:#f5c86b; --amber-bg:#2e2408;
+      --err-bg:#3d0d0d; --err:#fca5a5;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+  h1,h2,h3{font-family:var(--font-head)}
+  button{font:inherit;cursor:pointer}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding-left:18px;padding-right:18px}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.6rem;padding-bottom:.6rem}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#e8eef7;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:.95rem;letter-spacing:.02em;flex:none}
+  @media (prefers-color-scheme: dark){ .brand .mark{background:#e8eef7;color:#0f2040} }
+  .brand .bt{line-height:1.1}
+  .brand .bt b{display:block;font-family:var(--font-head);font-weight:800;letter-spacing:.04em}
+  .brand .bt span{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+  .call-pill{border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:.5rem .9rem;font-weight:700;text-decoration:none;white-space:nowrap;font-size:.92rem}
+  /* Hero */
+  .hero{padding:2.2rem 0 1.2rem}
+  .hero h1{font-size:clamp(30px,6vw,48px);line-height:.98;letter-spacing:-.03em;font-weight:800;margin:0}
+  .hero h1 .blue{color:var(--accent)}
+  .hero p.intro{margin:1rem 0 0;max-width:38rem;font-size:1.05rem;color:var(--muted)}
+  .pills{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0}
+  .pills li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.5rem .85rem;font-size:.9rem;font-weight:600}
+  /* How it works */
+  .steps{display:grid;gap:1rem;margin-top:1.2rem}
+  @media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .card{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1.15rem}
+  .step-card .n{font-family:var(--font-head);font-weight:800;color:var(--accent);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .step-card h3{margin:.35rem 0 .3rem;font-size:1.05rem}
+  .step-card p{margin:0;color:var(--muted);font-size:.94rem}
+  /* Form */
+  section.block{padding:1.8rem 0 0}
+  h2.sec{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:.6rem}
+  .step-dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;flex:none}
+  .sec-sub{color:var(--muted);margin:.4rem 0 0;max-width:42rem}
+  .form-grid{display:grid;gap:.9rem;margin-top:1.1rem}
+  @media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
+  label.mini{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+  input.inp{width:100%;margin-top:.35rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-sm);padding:.65rem .8rem;font-size:16px;font-family:inherit;min-height:44px}
+  input.inp:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .alert{border:1px solid var(--err);background:var(--err-bg);color:var(--err);border-radius:var(--radius-sm);padding:.85rem;font-size:.94rem;font-weight:600;margin-top:1rem}
+  .hidden{display:none!important}
+  .ok-note{border:1px solid var(--green);background:var(--green-bg);border-radius:var(--radius-sm);padding:.9rem;font-size:.94rem;margin-top:1rem;color:var(--ink)}
+  /* Stock sections */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+  .sec-count{color:var(--muted);font-size:.9rem;font-weight:600}
+  .items{display:grid;gap:.8rem;margin-top:1rem}
+  @media(min-width:700px){.items{grid-template-columns:1fr 1fr}}
+  .item{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+  .item h3{margin:0;font-size:1.08rem}
+  .item .specs{color:var(--muted);font-size:.92rem;margin:0}
+  .item .row2{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:auto;padding-top:.35rem}
+  .stock-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--ink)}
+  .stock-pill.low{background:var(--amber-bg);color:var(--amber)}
+  .grade-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+  .reserve-btn{border:0;border-radius:999px;padding:.7rem 1.25rem;font-weight:800;background:var(--green);color:#fff;font-size:.98rem;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .reserve-btn{color:#08130c} }
+  .price-note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.93rem;color:var(--muted);margin-top:1rem}
+  .price-note b{color:var(--ink)}
+  footer.site{border-top:1px solid var(--line);margin-top:2.4rem;padding:1.4rem 0 2rem;color:var(--muted);font-size:.92rem}
+  footer.site b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="OL Global — fillimi">
+      <span class="mark">OL</span>
+      <span class="bt"><b>OL GLOBAL</b><span>Shqipëri — Stoku Live</span></span>
+    </a>
+    <a class="call-pill" href="tel:+17026139655">☎ 702-613-9655</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Rezervoni pajisjen tuaj. <span class="blue">E merrni brenda 1–3 ditësh.</span></h1>
+      <p class="intro">Ky është stoku live i OL Global për Shqipërinë. Shkruani emrin dhe numrin tuaj një herë, prekni <b>Rezervo</b> te pajisja që dëshironi — pjesa tjetër është puna jonë.</p>
+      <ul class="pills">
+        <li>📱 Stok live, i përditësuar</li>
+        <li>🟢 Rezervim me një prekje</li>
+        <li>🚚 Dorëzim brenda 1–3 ditësh</li>
+        <li>🧾 Fatura vjen në grupin tuaj</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="Si funksionon">
+      <h2 class="sec">Si funksionon</h2>
+      <div class="steps">
+        <div class="card step-card">
+          <span class="n">Hapi 1</span>
+          <h3>Rezervoni</h3>
+          <p>Shkruani emrin dhe numrin e telefonit, pastaj prekni Rezervo te pajisja që dëshironi.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Hapi 2</span>
+          <h3>E përgatisim</h3>
+          <p>Ekipi ynë e përgatit porosinë tuaj sapo merr rezervimin.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Hapi 3</span>
+          <h3>Dërgohet</h3>
+          <p>Porosia niset dhe ju njoftoheni — dorëzimi zgjat 1–3 ditë.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Hapi 4</span>
+          <h3>Fatura</h3>
+          <p>Fatura e porosisë suaj dërgohet automatikisht në grupin tuaj.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Të dhënat tuaja">
+      <h2 class="sec"><span class="step-dot">1</span> Të dhënat tuaja</h2>
+      <p class="sec-sub">Duhen vetëm emri dhe numri i telefonit — me to dërgohet rezervimi juaj.</p>
+      <div class="form-grid two">
+        <label class="mini" for="cust-name">Emri juaj *
+          <input class="inp" id="cust-name" autocomplete="name" placeholder="Emri dhe mbiemri" />
+        </label>
+        <label class="mini" for="cust-phone">Numri i telefonit *
+          <input class="inp" id="cust-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="p.sh. 069 000 0000" />
+        </label>
+      </div>
+      <div class="alert hidden" id="form-error" role="alert"></div>
+      <div class="ok-note hidden" id="reserve-ok"></div>
+    </section>
+
+    <section class="block" aria-label="Stoku">
+      <h2 class="sec"><span class="step-dot">2</span> Zgjidhni pajisjen dhe prekni Rezervo</h2>
+      <div class="price-note">💶 <b>Çmimet konfirmohen nga ekipi ynë</b> kur përgatisim porosinë tuaj — fatura me çmimin përfundimtar dërgohet në grupin tuaj.</div>
+      <div id="stock"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b>OL Global, LLC</b><br />3301 Spring Mountain Rd, Suite 8, Las Vegas, NV 89102</p>
+    <p>Pyetje? Na telefononi ose na shkruani në WhatsApp — <a href="tel:+17026139655">702-613-9655</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var WA_NUMBER = "17252986929";
+
+/* Stoku live nga fleta e inventarit për Shqipërinë (lexuar më 11 dhjetor 2026).
+   Kolonat Çmimi $ / Çmimi € në fletë janë bosh për çdo rresht, prandaj këtu
+   nuk shfaqet asnjë çmim — çmimi konfirmohet nga ekipi dhe vjen me faturën. */
+var SECTIONS = [
+  { title: "iPhone — Të Rinj", items: [
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:4 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:2 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Glacier", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"1TB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"1TB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"iPhone Duo", cap:"256GB", color:"Night Sky", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:2 },
+    { model:"iPhone Duo", cap:"256GB", color:"Star White", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:2 },
+    { model:"iPhone 16 Pro", cap:"256GB", color:"Black Titanium", carrier:"Unlocked", grade:"I ri (i mbyllur)", qty:1 }
+  ]},
+  { title: "iPhone — Të Përdorur", items: [
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada B", qty:2 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Silver", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Deep Blue", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Deep Blue", carrier:"Spectrum", grade:"Grada B+", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 16 Pro Max", cap:"256GB", color:"Desert Titanium", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 16 Pro Max", cap:"256GB", color:"White Titanium", carrier:"Unlocked", grade:"Grada B", qty:1 },
+    { model:"iPhone 16 Pro", cap:"256GB", color:"Natural Titanium", carrier:"Unlocked", grade:"Grada A", qty:2 },
+    { model:"iPhone 16 Pro", cap:"256GB", color:"Black Titanium", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 16 Pro", cap:"128GB", color:"White Titanium", carrier:"Unlocked", grade:"Grada B", qty:1 },
+    { model:"iPhone 16 Pro", cap:"128GB", color:"Natural Titanium", carrier:"Unlocked", grade:"Grada B-", qty:1 },
+    { model:"iPhone 16", cap:"128GB", color:"White", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 16", cap:"128GB", color:"Black", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 16", cap:"128GB", color:"Black", carrier:"Unlocked", grade:"MDM", qty:1 },
+    { model:"iPhone 14 Pro", cap:"128GB", color:"Deep Purple", carrier:"Unlocked", grade:"MSG", qty:1 }
+  ]},
+  { title: "iPad", items: [
+    { model:"iPad Pro 11-inch (M5)", cap:"256GB", color:"Space Black", carrier:"Cellular", grade:"Grada C", qty:1 },
+    { model:"iPad (A16) 11th Gen", cap:"128GB", color:"Blue", carrier:"Cellular", grade:"Grada D", qty:1 }
+  ]},
+  { title: "Aksesorë", items: [
+    { model:"AirPods Pro 3", cap:"", color:"White", carrier:"", grade:"I ri (i mbyllur)", qty:6 },
+    { model:"Apple Watch SE", cap:"", color:"Silver", carrier:"", grade:"Grada C", qty:1 },
+    { model:"Apple Watch Series 11", cap:"46mm", color:"Jet Black", carrier:"", grade:"Grada A", qty:1 },
+    { model:"Apple Watch Ultra 4", cap:"", color:"", carrier:"", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"Apple Watch Ultra 3", cap:"", color:"", carrier:"", grade:"I ri (i mbyllur)", qty:1 },
+    { model:"Apple Watch SE", cap:"44mm", color:"", carrier:"", grade:"I ri (i mbyllur)", qty:2 },
+    { model:"Apple Watch Series 12", cap:"", color:"", carrier:"", grade:"I ri (i mbyllur)", qty:1 }
+  ]}
+];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function describe(it){
+  var parts = [it.model];
+  if (it.cap) parts.push(it.cap);
+  if (it.color) parts.push(it.color);
+  if (it.carrier) parts.push(it.carrier);
+  parts.push(it.grade);
+  return parts.join(" · ");
+}
+
+var stockEl = $("stock");
+SECTIONS.forEach(function(sec){
+  if (!sec.items.length) return;
+  var wrap = document.createElement("div");
+  var units = sec.items.reduce(function(a, it){ return a + it.qty; }, 0);
+  var head = document.createElement("div");
+  head.className = "sec-head";
+  head.innerHTML = '<h2 class="sec" style="font-size:1.25rem;margin-top:1.6rem">' + esc(sec.title) + '</h2>' +
+    '<span class="sec-count">' + sec.items.length + ' modele · ' + units + ' copë në stok</span>';
+  wrap.appendChild(head);
+  var grid = document.createElement("div");
+  grid.className = "items";
+  sec.items.forEach(function(it){
+    var card = document.createElement("div");
+    card.className = "item";
+    var specs = [];
+    if (it.cap) specs.push(it.cap);
+    if (it.color) specs.push(it.color);
+    if (it.carrier) specs.push(it.carrier);
+    card.innerHTML =
+      '<h3>' + esc(it.model) + '</h3>' +
+      (specs.length ? '<p class="specs">' + esc(specs.join(" · ")) + '</p>' : '') +
+      '<div class="row2">' +
+        '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
+        '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (it.qty <= 1 ? 'Vetëm ' + it.qty + ' copë' : it.qty + ' copë në stok') + '</span></span>' +
+        '<button type="button" class="reserve-btn">🟢 Rezervo</button>' +
+      '</div>';
+    card.querySelector(".reserve-btn").addEventListener("click", function(){ reserve(it); });
+    grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+  stockEl.appendChild(wrap);
+});
+
+function reserve(it){
+  var name = $("cust-name").value.trim();
+  var phone = $("cust-phone").value.trim();
+  var err = $("form-error");
+  if (!name || !phone){
+    err.textContent = "Ju lutem, shkruani fillimisht emrin dhe numrin tuaj të telefonit në Hapin 1 — pastaj prekni përsëri Rezervo.";
+    err.classList.remove("hidden");
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
+    (!name ? $("cust-name") : $("cust-phone")).focus();
+    return;
+  }
+  err.classList.add("hidden");
+  var msg = "Përshëndetje OL Global! Unë " + name + " (tel: " + phone + ") dua të rezervoj: " + describe(it) + ".";
+  var ok = $("reserve-ok");
+  ok.innerHTML = "✓ <b>Rezervimi po dërgohet…</b> Po hapet WhatsApp me mesazhin tuaj gati — thjesht dërgojeni. Porosia juaj përgatitet, dërgohet dhe arrin brenda 1–3 ditësh; fatura vjen në grupin tuaj.";
+  ok.classList.remove("hidden");
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>
+</body>
+</html>
